@@ -22,6 +22,10 @@ build/
 practice_problems/linked_list/cycle
 practice_problems/linked_list/middle
 practice_problems/linked_list/remove
+practice_problems/queue/p1
+practice_problems/queue/p2
+practice_problems/queue/p3
+practice_problems/queue/p4
 
 # CPH
 .cph/
