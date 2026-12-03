@@ -6,7 +6,7 @@ int main(void)
     int q;
     cin >> q;
 
-    int x;
+    long long x;
 
     while(q--)
     {
@@ -14,9 +14,10 @@ int main(void)
 
         int div = 0;
 
-        for (int i = 2; i*i < x; i++)
+        for (long long i = 1; i*i <= x; i++)
         {
-            if (x%i == 0) div++;
+            if (i*i == x) div++;
+            else if (x%i == 0) div+=2;
         }
 
         cout << div << "\n";
