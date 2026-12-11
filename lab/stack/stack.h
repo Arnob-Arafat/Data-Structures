@@ -10,7 +10,7 @@ class stack{
     
     int len = 0;
     int max = 0;
-    int arr [100001];
+    int arr[100001];
 
     public:
     stack(int max)
@@ -32,15 +32,30 @@ class stack{
         len--;
     }
 
-    int peek()
+    void peek()
     {
-        if (len == 0) return -1;
+        if (len == 0) {
+            cout << "empty\n";
+            return;
+        };
         
-        return arr[len-1];
+        cout << arr[len-1] << "\n";
     }
 
-    int size(){
-        return len;
+    void size()
+    {
+        cout << len << "\n";
+    }
+
+    void printAll()
+    {
+        if (len == 0) {
+            cout << "empty\n";
+            return;
+        }
+
+        for (int i = len-1; i >= 0; i--) cout << arr[i] << " ";
+        cout << "\n";
     }
 
 };
