@@ -4,53 +4,39 @@
 #include <iostream>
 using namespace std;
 
-struct Node{
-    int data;
-    Node *next;
-};
-
-Node *newNode(int x)
-{
-    Node *p = new Node; // C: struct Node *p = malloc(sizeof(struct Node));
-    p->data = x;
-    p->next = NULL;
-    return p;
-}
 
 
 class stack{
-    public:
-
-    Node *top = NULL;
+    
     int len = 0;
+    int max = 0;
+    int arr [100001];
+
+    public:
+    stack(int max)
+    {
+        this->max  = max;
+    }
 
     void push(int x)
     {
-        Node *newtop = newNode(x);
+        if (len+1 > max) return;
 
-        if(top == NULL) top = newtop;
-        else
-        {
-            newtop->next = top;
-            top = newtop;
-        }
+        arr[len] = x;
         len++;
     }
 
     void pop()
     {
-        Node *temp = top;
-        top = top->next;
+        if (len == 0) return;
         len--;
-
-        delete temp;
     }
 
     int peek()
     {
-        if (top == NULL) return -1;
+        if (len == 0) return -1;
         
-        return top->data;
+        return arr[len-1];
     }
 
     int size(){
