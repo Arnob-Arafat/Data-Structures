@@ -21,8 +21,9 @@ int main(void)
         {
             case 'A' : cin >> x; s.push(x); break;
             case 'R' : s.pop(); break;
-            case 'T' : s.peek(); break;
-            case 'C' : s.size(); break;
+            case 'T' : if(s.peek() == -1) cout << "empty\n";
+                        else cout << s.peek() << "\n"; break;
+            case 'C' : cout << s.size() << "\n"; break;
             case 'P' : s.printAll();
         }
     }
