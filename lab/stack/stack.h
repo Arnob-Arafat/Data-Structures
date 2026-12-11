@@ -32,19 +32,18 @@ class stack{
         len--;
     }
 
-    void peek()
+    int peek()
     {
         if (len == 0) {
-            cout << "empty\n";
-            return;
+            return -1;
         };
         
-        cout << arr[len-1] << "\n";
+        return arr[len-1];
     }
 
-    void size()
+    int size()
     {
-        cout << len << "\n";
+        return len;
     }
 
     void printAll()
