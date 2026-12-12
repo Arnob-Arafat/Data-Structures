@@ -1,5 +1,6 @@
 #include <iostream>
 #include <stack>
+#include <vector>
 using namespace std;
 
 int main(void)
@@ -7,25 +8,29 @@ int main(void)
     int n;
     cin >> n;
 
-    stack<int> stu[n];
-    int base[n];
+    vector<int> block;
+    vector<int> ans(n, 0);
 
+    stack<int> peaks;
+    
     int x;
-    cin >> x;
-    base[0] = 4;
 
-    for(int i = 1; i < n; i++)
+    for (int i = 0; i < n; i++)
     {
         cin >> x;
-        base[i] = x;
+        block.push_back(x);
 
-        for (int j = 0; j < i; j++)
+        while (!peaks.empty() && block[peaks.top()] < x)
         {
-            if (stu[j].size() == 0) stu[j].push(x);
-            else if (stu[j].top() < x && base[j] > stu[j].top()) stu[j].push(x);
+            ans[peaks.top()]++;
+            peaks.pop();
         }
+
+        if (!peaks.empty()) ans[peaks.top()]++;
+
+        peaks.push(i);
     }
 
-    for(int i = 0; i < n; i++) cout << stu[i].size() << " ";
+    for (int i = 0; i < n; i++) cout << ans[i] << " ";
     cout << "\n";
 }
